@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/*
+  Design tokens for the BM staging site.
+
+  No Figma file exists for this project, so this is the build's proposed system,
+  put on staging to be reviewed. It is deliberately small: two families, one
+  accent, a five-step ink ramp and a single radius. Everything on the site is
+  built from these, so changing a token changes the site rather than one page.
+*/
+:root {
+  --paper: #faf8f5;
+  --paper-raised: #ffffff;
+  --paper-sunken: #f2eee8;
+  --ink: #14181d;
+  --ink-muted: #5c6672;
+  --ink-faint: #8b94a0;
+  --line: #e3ded6;
+  --accent: #b4552d;
+  --accent-strong: #94431f;
+  --accent-wash: #f6ebe3;
+  --radius: 14px;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-paper-sunken: var(--paper-sunken);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-wash: var(--accent-wash);
+  --radius-card: var(--radius);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* One visible focus treatment, everywhere, rather than per-component styling
+   that drifts out of sync and leaves keyboard users guessing. */
+:where(a, button, input, textarea, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The eyebrow label above section headings: small, spaced, monospace. */
+.eyebrow {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
