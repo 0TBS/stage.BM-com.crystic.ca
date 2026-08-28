@@ -1,0 +1,68 @@
+{
+  "profileSelection": "There is no default profile. The database host is the first question of discovery, put to the user explicitly, and recorded in state before any stage resolves @database. A request that already names the host has answered it. See autonomous-provisioning/reference/build-phases.md.",
+  "profiles": {
+    "supabase": {
+      "description": "Supabase PostgreSQL with Supabase Auth, RLS, and generated types.",
+      "database": "supabase",
+      "auth": "supabase-auth",
+      "migrations": "supabase",
+      "types": "supabase"
+    },
+    "railway": {
+      "description": "Railway PostgreSQL. Bare database; auth determined per project at discovery.",
+      "database": "railway",
+      "auth": "per-project",
+      "migrations": "drizzle-kit",
+      "types": "drizzle-kit"
+    }
+  },
+  "services": {
+    "github": {
+      "purpose": "source-control",
+      "required": true,
+      "profiles": ["supabase", "railway"]
+    },
+    "figma": {
+      "purpose": "design",
+      "required": false,
+      "profiles": ["supabase", "railway"]
+    },
+    "supabase": {
+      "purpose": "database-auth",
+      "required": true,
+      "profiles": ["supabase"]
+    },
+    "backblaze": {
+      "purpose": "image-storage",
+      "required": true,
+      "profiles": ["supabase", "railway"],
+      "config": {
+        "clusterSource": "b2_authorize_account",
+        "note": "The cluster is a property of whichever B2 account the factory's key belongs to, not a constant of the factory. Establish it per run with b2_authorize_account — the call is cluster-agnostic — and record the S3 endpoint, region and public base host it reports into state. Do not hardcode them here. B2 keys are cluster-bound: a valid key presented to the wrong cluster returns InvalidAccessKeyId and reads as revoked, so a guessed cluster fails in a way that looks like a dead credential.",
+        "keyScope": "B2_KEY_ID and B2_APP_KEY at factory level are the All-buckets provisioning key, and are the only B2 variables the factory sets. Each project gets its own bucket-scoped key, of the same variable names, in its Railway environment. B2_BUCKET, B2_ENDPOINT, B2_REGION and any public base URL are per-project and must never be set at factory level.",
+        "provenance": "Any other B2_* variable present in the environment belongs to a different system and is not configuration. Do not read it and do not correct it. See docs/factory-setup.md."
+      },
+      "secrets": ["B2_KEY_ID", "B2_APP_KEY"]
+    },
+    "railway": {
+      "purpose": "hosting",
+      "required": true,
+      "profiles": ["supabase", "railway"]
+    },
+    "cloudflare": {
+      "purpose": "dns-edge",
+      "required": true,
+      "profiles": ["supabase", "railway"],
+      "config": {
+        "tokenScope": "CF_API_TOKEN is the factory-level token: Zone:Read, DNS:Edit, Transform Rules:Edit and Cache Rules:Edit across all zones in the account. It is used only while provisioning and never enters a project's Railway environment. Projects that replace media at the same object key additionally get their own purge-only CF_PURGE_TOKEN, scoped to one zone. See image-storage/cloudflare-tokens.md.",
+        "provenance": "CF_API_TOKEN is the only Cloudflare variable the factory sets. CF_ZONE_ID and CF_PURGE_TOKEN are per-project and belong in that project's Railway environment. See docs/factory-setup.md."
+      },
+      "secrets": ["CF_API_TOKEN"]
+    },
+    "browser": {
+      "purpose": "verification",
+      "required": true,
+      "profiles": ["supabase", "railway"]
+    }
+  }
+}

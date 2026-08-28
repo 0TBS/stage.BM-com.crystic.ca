@@ -1,0 +1,142 @@
+{
+  "workflow": "new-project",
+  "stages": [
+    {
+      "id": "discovery",
+      "phase": 1,
+      "dependsOn": [],
+      "requires": [],
+      "status": "pending"
+    },
+    {
+      "id": "domain",
+      "phase": 4,
+      "dependsOn": [
+        "discovery"
+      ],
+      "requires": [
+        "cloudflare"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "github",
+      "phase": 4,
+      "dependsOn": [
+        "discovery"
+      ],
+      "requires": [
+        "github"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "database",
+      "phase": 4,
+      "dependsOn": [
+        "github"
+      ],
+      "requires": [
+        "@database"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "backblaze",
+      "phase": 4,
+      "dependsOn": [
+        "github"
+      ],
+      "requires": [
+        "backblaze"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "railway",
+      "phase": 4,
+      "dependsOn": [
+        "github"
+      ],
+      "requires": [
+        "railway"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "cloudflare",
+      "phase": 4,
+      "dependsOn": [
+        "railway",
+        "domain"
+      ],
+      "requires": [
+        "cloudflare"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "figma",
+      "phase": 4,
+      "dependsOn": [
+        "discovery"
+      ],
+      "requires": [
+        "figma"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "application",
+      "phase": 5,
+      "dependsOn": [
+        "github",
+        "database",
+        "backblaze",
+        "figma"
+      ],
+      "requires": [
+        "github",
+        "@database",
+        "backblaze"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "testing",
+      "phase": 6,
+      "dependsOn": [
+        "application"
+      ],
+      "requires": [
+        "browser"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "deployment",
+      "phase": 7,
+      "dependsOn": [
+        "testing",
+        "railway"
+      ],
+      "requires": [
+        "railway"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "verification",
+      "phase": 8,
+      "dependsOn": [
+        "deployment",
+        "cloudflare"
+      ],
+      "requires": [
+        "browser",
+        "cloudflare"
+      ],
+      "status": "pending"
+    }
+  ]
+}

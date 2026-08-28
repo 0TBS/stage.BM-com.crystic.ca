@@ -1,0 +1,41 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/validate-secrets.sh\"",
+            "if": "Bash(git commit*)",
+            "timeout": 15,
+            "statusMessage": "Checking staged changes for secrets...",
+            "shell": "bash"
+          },
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/pre-deploy.sh\"",
+            "if": "Bash(railway*)",
+            "timeout": 900,
+            "statusMessage": "Running pre-deployment validation...",
+            "shell": "bash"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/validate-stack.sh\"",
+            "timeout": 15,
+            "statusMessage": "Validating mandatory stack...",
+            "shell": "bash"
+          }
+        ]
+      }
+    ]
+  }
+}

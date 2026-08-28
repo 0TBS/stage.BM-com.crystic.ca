@@ -1,0 +1,58 @@
+{
+  "workflow": "attach-domain",
+  "stages": [
+    {
+      "id": "discovery",
+      "phase": 1,
+      "dependsOn": [],
+      "requires": [],
+      "status": "pending"
+    },
+    {
+      "id": "domain",
+      "phase": 4,
+      "dependsOn": [
+        "discovery"
+      ],
+      "requires": [
+        "cloudflare"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "service",
+      "phase": 4,
+      "dependsOn": [
+        "discovery"
+      ],
+      "requires": [
+        "railway"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "dns",
+      "phase": 4,
+      "dependsOn": [
+        "domain",
+        "service"
+      ],
+      "requires": [
+        "cloudflare"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "verification",
+      "phase": 8,
+      "dependsOn": [
+        "dns"
+      ],
+      "requires": [
+        "browser",
+        "cloudflare"
+      ],
+      "status": "pending"
+    }
+  ]
+}

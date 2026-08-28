@@ -1,0 +1,26 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Generated factory run artifacts.
+# service-map.json is configuration and IS committed; these are not.
+.factory/capabilities.json
+.factory/state.json
+
+# Dependencies and build output
+node_modules/
+.next/
+out/
+dist/
+build/
+
+# Logs and OS noise
+*.log
+npm-debug.log*
+.DS_Store
+
+# Local settings may carry per-machine secrets; never commit
+.claude/settings.local.json

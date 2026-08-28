@@ -1,0 +1,69 @@
+{
+  "workflow": "attach-backblaze",
+  "stages": [
+    {
+      "id": "discovery",
+      "phase": 1,
+      "dependsOn": [],
+      "requires": [],
+      "status": "pending"
+    },
+    {
+      "id": "bucket",
+      "phase": 4,
+      "dependsOn": [
+        "discovery"
+      ],
+      "requires": [
+        "backblaze"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "key",
+      "phase": 4,
+      "dependsOn": [
+        "bucket"
+      ],
+      "requires": [
+        "backblaze"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "cdn",
+      "phase": 4,
+      "dependsOn": [
+        "bucket"
+      ],
+      "requires": [
+        "cloudflare"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "app-config",
+      "phase": 4,
+      "dependsOn": [
+        "key",
+        "cdn"
+      ],
+      "requires": [
+        "railway"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "verification",
+      "phase": 8,
+      "dependsOn": [
+        "app-config"
+      ],
+      "requires": [
+        "browser",
+        "cloudflare"
+      ],
+      "status": "pending"
+    }
+  ]
+}
