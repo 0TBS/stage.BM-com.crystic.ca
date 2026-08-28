@@ -13,7 +13,8 @@
     "db:generate": "drizzle-kit generate",
     "db:setup": "node scripts/db-setup.mjs",
     "db:local": "bash scripts/local-db.sh",
-    "deploy:start": "npm run db:setup && npm run start"
+    "deploy:start": "npm run db:setup && npm run start",
+    "verify:internal": "node scripts/verify-internal.mjs"
   },
   "dependencies": {
     "drizzle-orm": "^0.45.2",
